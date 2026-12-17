@@ -162,7 +162,7 @@ class ReflectionKind(enum.Enum):
             self.SET_SIGNATURE: 0x100000,
             self.TYPE_ALIAS: 0x200000,
             self.REFERENCE: 0x400000,
-        }[self]  # type: ignore[index]
+        }[self]
 
 
 # https://typedoc.org/guides/tags/
@@ -342,7 +342,7 @@ class BlockTag:
         Returns:
             The rendered content segments joined together.
         """
-        return "".join(block.markdown(**kwargs) for block in self.summary)  # ty:ignore[unresolved-attribute]
+        return "".join(block.markdown(**kwargs) for block in self.summary)  # ty:ignore[missing-attribute]
 
 
 @dataclass(kw_only=True)
@@ -397,9 +397,9 @@ class Source:
     @property
     def filepath(self) -> str:
         """Path of the source file resolved through the project file registry."""
-        root = self.parent.root  # ty:ignore[unresolved-attribute]
+        root = self.parent.root  # ty:ignore[missing-attribute]
         try:
-            return root.files.filepath(self.parent.root_module.id)  # ty:ignore[unresolved-attribute]
+            return root.files.filepath(self.parent.root_module.id)  # ty:ignore[missing-attribute]
         except IndexError:
             return root.files.filepath(root.id)
 
@@ -552,14 +552,14 @@ class Reflection:
     def symbol_map(self) -> dict[int, Reflection]:
         """Reflections indexed by ID, inherited from the parent when available."""
         try:
-            return self.parent.symbol_map  # ty:ignore[unresolved-attribute]
+            return self.parent.symbol_map  # ty:ignore[missing-union-attribute]
         except AttributeError:
             return {}
 
     @property
     def resolved_target(self) -> Reflection:
         """Referenced reflection resolved through the symbol map."""
-        return self.symbol_map[self.target]  # ty:ignore[unresolved-attribute]
+        return self.symbol_map[self.target]  # ty:ignore[missing-attribute]
 
     @property
     def final_target(self) -> Reflection:
@@ -591,7 +591,7 @@ class Reflection:
 class Project(Reflection):
     """The root reflection of a TypeDoc project."""
 
-    package_name: str  # type: ignore[misc]
+    package_name: str
     """Name of the documented package."""
     readme: list[BlockTagContent] | None = None
     """README content associated with the reflection."""
@@ -634,7 +634,7 @@ class Module(Reflection):
         """Reflections exported by the module through an `export=` function, or an empty list."""
         for child in self.children:
             if child.kind is ReflectionKind.FUNCTION and child.name == "export=":
-                return child.exports  # ty:ignore[unresolved-attribute]
+                return child.exports  # ty:ignore[missing-attribute]
         return []
 
 
@@ -672,7 +672,7 @@ class EnumMember(Reflection):
 class Variable(Reflection):
     """A TypeScript variable reflection."""
 
-    type: Type  # type: ignore[misc]
+    type: Type  # ty:ignore[incompatible-mutable-override]
     """Type of the variable."""
     default_value: str | None = None
     """Default value as TypeScript source text."""
@@ -687,7 +687,7 @@ class Variable(Reflection):
 class Function(Reflection):
     """A TypeScript function and its call signatures."""
 
-    signatures: list[CallSignature]  # type: ignore[misc]
+    signatures: list[CallSignature]
     """Callable signatures of the reflection."""
 
     @property
@@ -703,10 +703,10 @@ class Function(Reflection):
                 id=prop.id,
                 variant="reference",
                 name=prop.name,
-                target=prop.type.target,  # ty:ignore[invalid-argument-type,unresolved-attribute]
+                target=prop.type.target,  # ty:ignore[invalid-argument-type,missing-union-attribute]
                 parent=self.parent,
             )
-            for prop in self.signatures[0].type.declaration.children  # ty:ignore[unresolved-attribute]
+            for prop in self.signatures[0].type.declaration.children  # ty:ignore[missing-union-attribute]
         ]
 
 
@@ -777,7 +777,7 @@ class Constructor(Reflection):
 class Property(Reflection):
     """A TypeScript property reflection."""
 
-    type: Type  # type: ignore[misc]
+    type: Type  # ty:ignore[incompatible-mutable-override]
     """Type of the property."""
     inherited_from: Type | None = None
     """Reference to the declaration that this reflection inherits."""
@@ -798,7 +798,7 @@ class Property(Reflection):
 class Method(Reflection):
     """A TypeScript method and its call signatures."""
 
-    signatures: list[CallSignature]  # type: ignore[misc]
+    signatures: list[CallSignature]
     """Callable signatures of the reflection."""
     overwrites: Type | None = None
     """Reference to the declaration that this reflection overrides."""
@@ -817,7 +817,7 @@ class Method(Reflection):
 class CallSignature(Reflection):
     """A callable signature with its parameters and return type."""
 
-    type: Type  # type: ignore[misc]
+    type: Type  # ty:ignore[incompatible-mutable-override]
     """Return type of the signature."""
     parameters: list[Parameter] | None = None
     """Parameters of the signature."""
@@ -840,7 +840,7 @@ class CallSignature(Reflection):
 class IndexSignature(Reflection):
     """An index signature with its parameters and value type."""
 
-    type: Type  # type: ignore[misc]
+    type: Type  # ty:ignore[incompatible-mutable-override]
     """Value type of the index signature."""
     parameters: list[Parameter] | None = None
     """Parameters of the signature."""
@@ -976,7 +976,7 @@ class SetSignature(Reflection):
 class TypeAlias(Reflection):
     """A TypeScript type alias reflection."""
 
-    type: Type  # type: ignore[misc]
+    type: Type  # ty:ignore[incompatible-mutable-override]
     """Type represented by the alias."""
     type_parameters: list[TypeParameter] | None = None
     """Generic type parameters of the declaration."""
@@ -993,7 +993,7 @@ class TypeAlias(Reflection):
 class Reference(Reflection):
     """A reflection that refers to another reflection by ID."""
 
-    target: int  # type: ignore[misc]
+    target: int
     """ID of the referenced reflection."""
 
     @property

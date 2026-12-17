@@ -67,7 +67,7 @@ def load(typedoc_command: str | list[str], working_directory: str = ".") -> Proj
             env=env,
         )
         while True:
-            if line := process.stdout.readline().strip():  # ty:ignore[unresolved-attribute]
+            if line := process.stdout.readline().strip():  # ty:ignore[missing-union-attribute]
                 level, line = line.split(" ", 1)
                 level = match.group(1) if (match := re.search(r"\[(\w+)\]", level)) else "info"
                 getattr(_logger, level.lower())(_double_brackets(line))
