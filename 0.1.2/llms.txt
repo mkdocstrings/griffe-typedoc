@@ -1,0 +1,11 @@
+# Griffe TypeDoc
+
+> Signatures for entire TypeScript programs using TypeDoc.
+
+## Usage
+
+- [Overview](<https://mkdocstrings.github.io/griffe-typedoc/0.1.2/index.md>)
+
+## API
+
+- [API reference](<https://mkdocstrings.github.io/griffe-typedoc/0.1.2/reference/api/index.md>)
