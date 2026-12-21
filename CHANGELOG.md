@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [0.1.2](https://github.com/mkdocstrings/griffe-typedoc/releases/tag/0.1.2) - 2026-12-21
+
+<small>[Compare with 0.1.1](https://github.com/mkdocstrings/griffe-typedoc/compare/0.1.1...0.1.2)</small>
+
+### Bug Fixes
+
+- Accept `schema_version` parameter in `Project` ([d0afb31](https://github.com/mkdocstrings/griffe-typedoc/commit/d0afb31733b2954daed464b5015db6f0e832a21e) by Timothée Mazzucotelli). [Issue-mkdocstrings-typescript-27](https://github.com/mkdocstrings/typescript/issues/27)
+
 ## [0.1.1](https://github.com/mkdocstrings/griffe-typedoc/releases/tag/0.1.1) - 2026-10-06
 
 <small>[Compare with 0.1.0](https://github.com/mkdocstrings/griffe-typedoc/compare/0.1.0...0.1.1)</small>
